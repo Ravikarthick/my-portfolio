@@ -1,770 +1,611 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raka — IAM & Cybersecurity</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ravi Karthick Sankar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* Layout concept: one oversized name over a faint dot grid, light cool-gray ground, a single cobalt accent. Work reads as an index of rows, not a wall of cards. */
+  :root {
+    --bg: #F5F7FC;
+    --surface: #FFFFFF;
+    --surface-2: #EAEFFA;
+    --ink: #0F1A36;
+    --ink-2: #45516F;
+    --ink-3: #66728F;
+    --line: #D9E0F0;
+    --accent: #2441F5;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #E6EAFF;
+    --nav-bg: rgba(245, 247, 252, 0.88);
+    --dot: #C5CFEA;
+    --shadow: 0 28px 60px -34px rgba(36, 65, 245, 0.5);
+    --display: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+    --body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0C1430;
+      --surface: #131E44;
+      --surface-2: #1A2756;
+      --ink: #EDF1FF;
+      --ink-2: #B4BED9;
+      --ink-3: #93A0C2;
+      --line: #29386A;
+      --accent: #8394FF;
+      --accent-ink: #0C1430;
+      --accent-soft: #1F2D66;
+      --nav-bg: rgba(12, 20, 48, 0.88);
+      --dot: #24336A;
+      --shadow: 0 28px 60px -34px rgba(0, 0, 0, 0.7);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0C1430;
+    --surface: #131E44;
+    --surface-2: #1A2756;
+    --ink: #EDF1FF;
+    --ink-2: #B4BED9;
+    --ink-3: #93A0C2;
+    --line: #29386A;
+    --accent: #8394FF;
+    --accent-ink: #0C1430;
+    --accent-soft: #1F2D66;
+    --nav-bg: rgba(12, 20, 48, 0.88);
+    --dot: #24336A;
+    --shadow: 0 28px 60px -34px rgba(0, 0, 0, 0.7);
+    color-scheme: dark;
+  }
 
-    :root {
-      --ink: #1e3a5f;
-      --ink-mid: #4a637e;
-      --ink-light: #8fa5bc;
-      --gold: #b5873a;
-      --gold-hover: #d4a454;
-      --gold-light: #f5ead6;
-      --gold-faint: #fdf6ec;
-      --paper: #faf9f6;
-      --paper-dark: #eef2f7;
-      --line: #d8e3ed;
-      --white: #ffffff;
-    }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-    html { scroll-behavior: smooth; }
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
 
-    body {
-      font-family: 'Manrope', sans-serif;
-      background: var(--paper);
-      color: var(--ink);
-      -webkit-font-smoothing: antialiased;
-    }
+  /* progress */
+  #progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 30;
+  }
 
-    /* ── SCROLL PROGRESS ── */
-    #progress-bar {
-      position: fixed; top: 0; left: 0; height: 3px;
-      background: var(--gold);
-      width: 0%;
-      z-index: 200;
-      transition: width 0.1s linear;
-    }
+  /* top bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; text-decoration: none; }
+  .brand span { color: var(--accent); }
+  .links { display: flex; gap: 6px; }
+  .links a {
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .links a:hover { background: var(--surface-2); color: var(--ink); }
+  .links a.on { background: var(--accent-soft); color: var(--accent); }
+  .menu { display: none; position: relative; }
+  .menu summary {
+    list-style: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.98rem;
+    padding: 9px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu nav {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    min-width: 210px;
+    display: grid;
+    gap: 2px;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .menu nav a { padding: 12px 14px; border-radius: 10px; text-decoration: none; font-weight: 500; }
+  .menu nav a:hover { background: var(--surface-2); }
 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 3px; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.2rem 3.5rem;
-      background: rgba(250,249,246,0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-      transition: box-shadow 0.3s;
-    }
-    nav.scrolled { box-shadow: 0 4px 24px rgba(30,58,95,0.08); }
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: var(--ink);
-      text-decoration: none;
-      letter-spacing: -0.01em;
-    }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--ink-mid);
-      text-decoration: none;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      position: relative;
-      transition: color 0.2s;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute; bottom: -3px; left: 0; right: 0;
-      height: 1.5px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transition: transform 0.25s ease;
-    }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-links a:hover::after { transform: scaleX(1); }
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding-block: clamp(40px, 7vw, 96px) clamp(40px, 6vw, 72px); }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--dot) 1.6px, transparent 1.7px);
+    background-size: 30px 30px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 85% at 78% 18%, #000 0%, transparent 72%);
+    mask-image: radial-gradient(ellipse 75% 85% at 78% 18%, #000 0%, transparent 72%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(3.4rem, 9.5vw, 8rem);
+    line-height: 0.93;
+    letter-spacing: -0.04em;
+    margin-block: 20px 28px;
+    text-wrap: balance;
+  }
+  h1 .hl { color: var(--accent); }
+  .lead { font-size: clamp(1.25rem, 2.3vw, 1.7rem); line-height: 1.45; color: var(--ink); max-width: 30ch; font-weight: 500; letter-spacing: -0.01em; }
+  .sub { margin-top: 18px; max-width: 46ch; color: var(--ink-2); font-size: 1.15rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 1.02rem;
+    padding: 15px 26px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+  .btn.solid { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.solid:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
-    .nav-toggle {
-      display: none; flex-direction: column; gap: 5px;
-      background: none; border: none; cursor: pointer; padding: 4px;
-    }
-    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); border-radius: 2px; transition: 0.3s; }
+  .id-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .photo {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    max-width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--accent-soft);
+    display: grid;
+    place-items: center;
+  }
+  .photo .monogram { font-family: var(--display); font-weight: 800; font-size: clamp(4.5rem, 11vw, 8rem); letter-spacing: -0.05em; color: var(--accent); }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .facts { display: grid; gap: 0; padding: 14px 12px 6px; }
+  .facts div { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 12px; padding-block: 11px; border-top: 1px solid var(--line); }
+  .facts div:first-child { border-top: 0; }
+  .facts dt { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); padding-top: 4px; }
+  .facts dd { font-weight: 500; }
 
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 55% 45%;
-      padding-top: 67px;
-    }
+  .stats { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 6vw, 72px); border-block: 1px solid var(--line); padding-block: 28px; }
+  .stat-num { font-family: var(--display); font-weight: 800; font-size: clamp(2.1rem, 6vw, 4rem); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .stat-label { margin-top: 8px; color: var(--ink-3); font-size: 0.95rem; }
 
-    /* LEFT */
-    .hero-left {
-      background: var(--ink);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 5rem 4.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-left-pattern {
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 48px 48px;
-      pointer-events: none;
-    }
-    .hero-left-glow {
-      position: absolute;
-      width: 500px; height: 500px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(181,135,58,0.1) 0%, transparent 65%);
-      bottom: -150px; right: -150px;
-      pointer-events: none;
-    }
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 2rem;
-      position: relative;
-    }
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3.5rem, 6vw, 5.5rem);
-      font-weight: 900;
-      line-height: 1.0;
-      color: var(--white);
-      letter-spacing: -0.03em;
-      margin-bottom: 0;
-      position: relative;
-    }
-    h1 em {
-      font-style: italic;
-      color: rgba(255,255,255,0.4);
-    }
-    .hero-name-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 2rem;
-      margin-bottom: 3rem;
-      position: relative;
-    }
-    .hero-photo {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      border: 3px solid rgba(255,255,255,0.15);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-      flex-shrink: 0;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .hero-photo:hover {
-      transform: scale(1.04);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
-    }
-    .hero-meta {
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      position: relative;
-    }
-    .hero-meta-item {
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
-    }
-    .meta-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.28);
-      min-width: 100px;
-    }
-    .meta-val {
-      font-size: 0.9rem;
-      font-weight: 400;
-      color: rgba(255,255,255,0.7);
-    }
+  /* sections */
+  .section { padding-block: clamp(64px, 9vw, 120px); }
+  .section.alt { background: var(--surface); border-block: 1px solid var(--line); }
+  .section-head { display: grid; gap: 14px; margin-bottom: clamp(32px, 5vw, 56px); }
+  h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2.3rem, 5.4vw, 4rem); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+  h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
 
-    /* RIGHT */
-    .hero-right {
-      background: var(--gold-faint);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 5rem 4rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .dot-pattern {
-      position: absolute; inset: 0;
-      background-image: radial-gradient(circle, rgba(181,135,58,0.18) 1.5px, transparent 1.5px);
-      background-size: 28px 28px;
-      pointer-events: none;
-    }
-    .hero-right-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1.5rem;
-      position: relative;
-    }
-    .hero-desc {
-      font-size: 1.15rem;
-      font-weight: 300;
-      color: var(--ink-mid);
-      line-height: 1.9;
-      max-width: 420px;
-      margin-bottom: 3rem;
-      position: relative;
-    }
-    .hero-desc strong { font-weight: 600; color: var(--ink); }
-    .hero-stats-row {
-      display: flex;
-      gap: 2.5rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(181,135,58,0.2);
-      position: relative;
-    }
-    .stat-block {}
-    .stat-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.4rem;
-      font-weight: 900;
-      color: var(--ink);
-      line-height: 1;
-    }
-    .stat-label {
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--ink-light);
-      margin-top: 5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
+  /* stack */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+  .tile {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 30px 28px 34px;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .tile:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: var(--shadow); }
+  .tile .cat { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .tile .name { font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 2.6vw, 2.1rem); letter-spacing: -0.025em; line-height: 1.1; margin-top: 56px; }
 
-    /* ── SECTIONS ── */
-    section { padding: 7rem 4rem; }
-    .container { max-width: 1060px; margin: 0 auto; }
+  /* projects */
+  .rows { border-bottom: 1px solid var(--line); }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    gap: 14px clamp(24px, 6vw, 80px);
+    padding-block: clamp(28px, 4vw, 44px);
+    border-top: 1px solid var(--line);
+    transition: background 0.25s;
+  }
+  .row:hover { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+  .row h3 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); transition: color 0.2s; }
+  .row:hover h3 { color: var(--accent); }
+  .kind { display: inline-block; margin-top: 10px; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .row p { color: var(--ink-2); font-size: 1.15rem; max-width: 56ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .tag { font-size: 0.88rem; font-weight: 500; padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); background: var(--surface); }
 
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      gap: 1.5rem;
-      margin-bottom: 3.5rem;
-    }
-    .section-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.5rem;
-      font-style: italic;
-      color: var(--gold);
-      opacity: 0.4;
-      line-height: 1;
-    }
-    h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 3.5vw, 2.8rem);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      line-height: 1.1;
-    }
-    .dark-section h2 { color: var(--white); }
+  /* other work */
+  .work-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: clamp(24px, 3.4vw, 40px); display: flex; flex-direction: column; }
+  .panel h3 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+  .panel .blurb { color: var(--ink-2); font-size: 1.12rem; margin-top: 12px; max-width: 50ch; }
+  .apps { margin-top: 26px; }
+  .apps li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 6px 20px; padding-block: 14px; border-top: 1px solid var(--line); }
+  .apps b { font-weight: 600; }
+  .apps span { color: var(--ink-2); }
+  .ext {
+    margin-top: auto;
+    padding-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    width: fit-content;
+  }
+  .ext:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .shot { display: block; margin-bottom: 26px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--accent-soft); line-height: 0; }
+  .shot img { width: 100%; height: auto; aspect-ratio: 1280 / 700; object-fit: cover; object-position: top left; transition: transform 0.4s; }
+  .panel:hover .shot img { transform: scale(1.03); }
+  .viewfinder {
+    position: relative;
+    min-height: 170px;
+    margin-bottom: 26px;
+    border-radius: 18px;
+    background: var(--accent-soft);
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-align: center;
+    padding: 20px;
+  }
+  .viewfinder::before {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    background:
+      linear-gradient(var(--accent), var(--accent)) top left / 28px 3px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) top left / 3px 28px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) top right / 28px 3px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) top right / 3px 28px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) bottom left / 28px 3px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) bottom left / 3px 28px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) bottom right / 28px 3px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) bottom right / 3px 28px no-repeat;
+    transition: inset 0.3s;
+  }
+  .panel:hover .viewfinder::before { inset: 26px; }
 
-    /* ── STACK ── */
-    #stack { background: var(--white); }
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: var(--line);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .stack-item {
-      background: var(--white);
-      padding: 2rem;
-      position: relative;
-      cursor: default;
-      transition: background 0.2s, transform 0.2s;
-      overflow: hidden;
-    }
-    .stack-item::before {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s ease;
-    }
-    .stack-item:hover { background: var(--gold-faint); }
-    .stack-item:hover::before { transform: scaleX(1); }
-    .stack-cat {
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      margin-bottom: 0.5rem;
-    }
-    .stack-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
+  /* speaking */
+  .talks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .talk { background: var(--bg); border: 1px solid var(--line); border-radius: 28px; padding: clamp(24px, 3.4vw, 40px); transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
+  .talk:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: var(--shadow); }
+  .when { display: inline-block; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 6px 14px; border-radius: 999px; }
+  .talk h3 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-top: 22px; text-wrap: balance; }
+  .talk p { color: var(--ink-2); margin-top: 14px; font-size: 1.08rem; }
+  .community { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .community .eyebrow { color: var(--ink-3); }
+  .community b { font-weight: 600; }
 
-    /* ── PROJECTS ── */
-    #projects { background: var(--paper); }
-    .project-item {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 3rem;
-      padding: 2.5rem 0;
-      border-bottom: 1px solid var(--line);
-      align-items: start;
-      transition: background 0.2s;
-    }
-    .project-item:first-child { border-top: 1px solid var(--line); }
-    .project-item:hover .proj-name { color: var(--gold); }
-    .proj-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 0.3rem;
-      transition: color 0.2s;
-    }
-    .proj-type {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-    }
-    .proj-desc {
-      font-size: 1rem;
-      color: var(--ink-mid);
-      font-weight: 300;
-      line-height: 1.8;
-      margin-bottom: 1rem;
-    }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 500;
-      padding: 4px 12px;
-      border: 1px solid var(--line);
-      border-radius: 100px;
-      color: var(--ink-mid);
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .tag:hover { border-color: var(--gold); color: var(--gold); }
+  /* contact */
+  .contact { background: var(--surface-2); padding-block: clamp(72px, 10vw, 128px); }
+  .contact h2 { font-size: clamp(2.8rem, 8vw, 6rem); }
+  .contact p { margin-top: 18px; color: var(--ink-2); font-size: 1.25rem; max-width: 38ch; }
+  .addr { font-family: var(--mono); font-size: 1rem; margin-top: 26px; color: var(--ink-2); user-select: all; overflow-wrap: anywhere; }
+  footer { padding-block: 28px; color: var(--ink-3); font-size: 0.95rem; }
 
-    /* ── SPEAKING ── */
-    #speaking { background: var(--ink); position: relative; overflow: hidden; }
-    #speaking::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-      background-size: 60px 60px;
-    }
-    #speaking h2 { color: var(--white); }
-    #speaking .section-num { color: var(--gold); opacity: 1; }
-    .talks-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      position: relative;
-    }
-    .talk-card {
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 2.5rem;
-      background: rgba(255,255,255,0.03);
-      border-radius: 4px;
-      transition: background 0.25s, border-color 0.25s, transform 0.25s;
-      cursor: default;
-    }
-    .talk-card:hover {
-      background: rgba(255,255,255,0.06);
-      border-color: rgba(181,135,58,0.3);
-      transform: translateY(-4px);
-    }
-    .talk-venue {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      margin-bottom: 1rem;
-    }
-    .talk-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.35;
-      margin-bottom: 1rem;
-    }
-    .talk-desc {
-      font-size: 0.95rem;
-      font-weight: 400;
-      color: rgba(255,255,255,0.75);
-      line-height: 1.8;
-    }
-    .talk-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 1.5rem;
-    }
-    .talk-pill {
-      font-size: 0.68rem;
-      font-weight: 600;
-      padding: 3px 11px;
-      border-radius: 100px;
-      border: 1px solid rgba(181,135,58,0.25);
-      color: rgba(181,135,58,0.7);
-      letter-spacing: 0.04em;
-    }
+  /* load motion: transform only, so the page is readable at rest */
+  @keyframes rise { from { transform: translateY(14px); } to { transform: none; } }
+  .rise { animation: rise 0.7s cubic-bezier(.2, .7, .2, 1) both; }
+  .rise.d1 { animation-delay: 0.08s; }
+  .rise.d2 { animation-delay: 0.16s; }
+  .rise.d3 { animation-delay: 0.24s; }
 
-    /* ── CONTACT ── */
-    #contact {
-      background: var(--gold-faint);
-      text-align: center;
-      padding: 7rem 2rem;
-      position: relative;
-      overflow: hidden;
-    }
-    #contact .dot-pattern { opacity: 0.6; }
-    #contact .container { max-width: 560px; position: relative; }
-    #contact h2 {
-      font-size: clamp(2.2rem, 4vw, 3.5rem);
-      margin-bottom: 1rem;
-    }
-    .contact-sub {
-      font-size: 1rem;
-      color: var(--ink-mid);
-      font-weight: 300;
-      margin-bottom: 2.5rem;
-      line-height: 1.7;
-    }
-    .contact-row { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 0.85rem 2rem;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-radius: 3px;
-      transition: all 0.2s;
-    }
-    .btn-solid { background: var(--ink); color: var(--white); }
-    .btn-solid:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(181,135,58,0.3); }
-    .btn-outline { border: 2px solid var(--ink); color: var(--ink); }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
-
-    footer {
-      background: var(--ink);
-      text-align: center;
-      padding: 1.6rem 2rem;
-    }
-    footer p { font-size: 0.78rem; color: rgba(255,255,255,0.2); }
-
-    /* ── MOBILE ── */
-    @media (max-width: 900px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links { display: none; }
-      .nav-links.open {
-        display: flex; flex-direction: column;
-        position: fixed; top: 67px; left: 0; right: 0;
-        background: var(--paper); padding: 1.5rem; gap: 1.2rem;
-        border-bottom: 1px solid var(--line); z-index: 99;
-      }
-      .nav-toggle { display: flex; }
-      #hero { grid-template-columns: 1fr; min-height: auto; }
-      .hero-left { padding: 3.5rem 1.5rem 2.5rem; }
-      .hero-right { padding: 2.5rem 1.5rem 3.5rem; }
-      h1 { font-size: 3rem; }
-      .hero-photo { width: 110px; height: 110px; }
-      section { padding: 4rem 1.5rem; }
-      .stack-grid { grid-template-columns: repeat(2, 1fr); }
-      .project-item { grid-template-columns: 1fr; gap: 0.75rem; }
-      .talks-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ── ANIMATIONS ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .reveal.in { opacity: 1; transform: none; }
-  </style>
+  @media (max-width: 900px) {
+    .hero-grid, .work-grid, .talks { grid-template-columns: minmax(0, 1fr); }
+    .id-card { max-width: 420px; }
+    .links { display: none; }
+    .menu { display: block; }
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .apps li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+  @media (max-width: 480px) {
+    body { font-size: 17px; }
+    .stat-label { font-size: 0.85rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rise { animation: none; }
+    .tile, .talk, .btn, .viewfinder::before { transition: none; }
+  }
+</style>
 </head>
 <body>
 
-<div id="progress-bar"></div>
+<div id="progress" aria-hidden="true"></div>
 
-<nav id="navbar">
-  <a href="#hero" class="nav-logo">Raka</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#stack">Stack</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#speaking">Speaking</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- HERO -->
-<section id="hero" style="padding: 0;">
-  <div class="hero-left">
-    <div class="hero-left-pattern"></div>
-    <div class="hero-left-glow"></div>
-    <div class="hero-eyebrow">IAM &amp; Cybersecurity</div>
-    <div class="hero-name-row">
-      <h1>Ravi<br>Karthick<br><em>Sankar</em></h1>
-      <img src="https://media.licdn.com/dms/image/v2/D5603AQEykuXDAagVBg/profile-displayphoto-crop_800_800/B56Zo4oq02J8AI-/0/1761886794690?e=1781740800&v=beta&t=-t4ZWMS3ayjAGbgMhRy400fD2faY-kZey8i5HFNNlMI" alt="Raka" class="hero-photo" />
-    </div>
-    <div class="hero-meta">
-      <div class="hero-meta-item">
-        <span class="meta-label">Based in</span>
-        <span class="meta-val">San Francisco Bay Area</span>
-      </div>
-      <div class="hero-meta-item">
-        <span class="meta-label">Experience</span>
-        <span class="meta-val">14+ years in IAM</span>
-      </div>
-      <div class="hero-meta-item">
-        <span class="meta-label">Goal</span>
-        <span class="meta-val">Zero Trust Architect</span>
-      </div>
-    </div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Raka<span>.</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#stack">Stack</a>
+      <a href="#projects">Projects</a>
+      <a href="#other">Other work</a>
+      <a href="#speaking">Speaking</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Sections">
+        <a href="#stack">Stack</a>
+        <a href="#projects">Projects</a>
+        <a href="#other">Other work</a>
+        <a href="#speaking">Speaking</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </details>
   </div>
-  <div class="hero-right">
-    <div class="dot-pattern"></div>
-    <div class="hero-right-label">About</div>
-    <p class="hero-desc">
-      Senior Solutions Advisory Consultant specializing in <strong>identity and access management</strong>, privileged access, and <strong>agentic AI security</strong>. I design and implement IAM infrastructure for enterprises — and speak at conferences about what's coming next.
-    </p>
-    <div class="hero-stats-row">
-      <div class="stat-block">
-        <div class="stat-num">14+</div>
-        <div class="stat-label">Years</div>
-      </div>
-      <div class="stat-block">
-        <div class="stat-num">5</div>
-        <div class="stat-label">Platforms</div>
-      </div>
-      <div class="stat-block">
-        <div class="stat-num">RSAC</div>
-        <div class="stat-label">2026 Speaker</div>
-      </div>
-    </div>
-  </div>
-</section>
+</header>
 
-<!-- CORE STACK -->
-<section id="stack">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-num">01</span>
-      <h2>Core Stack</h2>
-    </div>
-    <div class="stack-grid reveal">
-      <div class="stack-item">
-        <div class="stack-cat">CIAM / SSO</div>
-        <div class="stack-name">Okta</div>
-      </div>
-      <div class="stack-item">
-        <div class="stack-cat">Directory</div>
-        <div class="stack-name">Radiant Logic</div>
-      </div>
-      <div class="stack-item">
-        <div class="stack-cat">Identity Cloud</div>
-        <div class="stack-name">Entra ID</div>
-      </div>
-      <div class="stack-item">
-        <div class="stack-cat">Emerging</div>
-        <div class="stack-name">Agentic AI Security</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-num">02</span>
-      <h2>Projects</h2>
-    </div>
-
-    <div class="project-item reveal">
-      <div>
-        <div class="proj-name">ACRF</div>
-        <div class="proj-type">Framework</div>
-      </div>
-      <div>
-        <p class="proj-desc">Agent Communication Risk Framework — a 10-dimension risk model for securing AI agent-to-agent communication. Co-authored and open-sourced post-RSAC 2026.</p>
-        <div class="tags">
-          <span class="tag">MCP Security</span>
-          <span class="tag">OWASP</span>
-          <span class="tag">Open Source</span>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow rise">IAM and Cybersecurity · San Francisco Bay Area</div>
+          <h1 class="rise d1">Ravi Karthick <span class="hl">Sankar</span></h1>
+          <p class="lead rise d2">Senior Solutions Advisory Consultant specializing in identity and access management, privileged access, and agentic AI security.</p>
+          <p class="sub rise d2">I design and implement IAM infrastructure for enterprises and speak at conferences about what's coming next.</p>
+          <div class="cta rise d3">
+            <a class="btn solid" href="#projects">View my work</a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
         </div>
+        <aside class="id-card rise d2" aria-label="Profile">
+          <div class="photo">
+            <span class="monogram" aria-hidden="true">RK</span>
+            <img src="photo.jpeg" alt="Ravi Karthick Sankar" data-fallback>
+          </div>
+          <dl class="facts">
+            <div><dt>Based in</dt><dd>San Francisco Bay Area</dd></div>
+            <div><dt>Experience</dt><dd>14+ years in IAM</dd></div>
+            <div><dt>Goal</dt><dd>Zero Trust Architect</dd></div>
+          </dl>
+        </aside>
       </div>
-    </div>
 
-    <div class="project-item reveal">
-      <div>
-        <div class="proj-name">Swoopt</div>
-        <div class="proj-type">Mobile App</div>
-      </div>
-      <div>
-        <p class="proj-desc">SF street parking and street cleaning alert app. Notifies users of upcoming restrictions before they get a ticket.</p>
-        <div class="tags">
-          <span class="tag">React Native</span>
-          <span class="tag">Node.js</span>
-        </div>
+      <div class="stats">
+        <div><div class="stat-num">14+</div><div class="stat-label">Years in IAM</div></div>
+        <div><div class="stat-num">2</div><div class="stat-label">Conference talks</div></div>
+        <div><div class="stat-num">ACRF</div><div class="stat-label">Co-author, open source</div></div>
       </div>
     </div>
+  </section>
 
-    <div class="project-item reveal">
-      <div>
-        <div class="proj-name">RAKA::OPS</div>
-        <div class="proj-type">Local Infrastructure</div>
+  <section class="section alt" id="stack">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Core stack</span>
+        <h2>What I work with</h2>
       </div>
-      <div>
-        <p class="proj-desc">Personal ops and AI dashboard running locally on Mac Studio M4 Max. Integrates Ollama with persistent chat history, model switcher, and context-keyed memory.</p>
-        <div class="tags">
-          <span class="tag">Node.js</span>
-          <span class="tag">SQLite</span>
-          <span class="tag">Ollama</span>
-        </div>
+      <div class="tiles">
+        <div class="tile"><div class="cat">CIAM / SSO</div><div class="name">Okta</div></div>
+        <div class="tile"><div class="cat">Directory</div><div class="name">Radiant Logic</div></div>
+        <div class="tile"><div class="cat">Identity cloud</div><div class="name">Entra ID</div></div>
+        <div class="tile"><div class="cat">Emerging</div><div class="name">Agentic AI Security</div></div>
       </div>
     </div>
+  </section>
 
-    <div class="project-item reveal">
-      <div>
-        <div class="proj-name">CodePet</div>
-        <div class="proj-type">Developer Tool</div>
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Projects</span>
+        <h2>Things I've built</h2>
       </div>
-      <div>
-        <p class="proj-desc">GitHub activity-driven digital pet. Commit more code, keep your pet alive. Gamifies developer productivity.</p>
-        <div class="tags">
-          <span class="tag">GitHub API</span>
-          <span class="tag">React Native</span>
-        </div>
+      <div class="rows">
+        <article class="row">
+          <div><h3>ACRF</h3><span class="kind">Framework</span></div>
+          <div>
+            <p>Agent Communication Risk Framework: a 10-dimension risk model for securing AI agent-to-agent communication. Co-authored and open-sourced post-RSAC 2026.</p>
+            <div class="tags"><span class="tag">MCP Security</span><span class="tag">OWASP</span><span class="tag">Open Source</span></div>
+          </div>
+        </article>
+        <article class="row">
+          <div><h3>SweepBay</h3><span class="kind">Mobile app</span></div>
+          <div>
+            <p>Street cleaning reminders for the Bay Area, so you never get a sweeping ticket. Covers San Francisco, San Jose, Oakland, Berkeley, and South San Francisco.</p>
+            <div class="tags"><span class="tag">React Native</span><span class="tag">Node.js</span></div>
+          </div>
+        </article>
+        <article class="row">
+          <div><h3>RAKA::OPS</h3><span class="kind">Local infrastructure</span></div>
+          <div>
+            <p>Personal ops and AI dashboard running locally on Mac Studio M4 Max. Integrates Ollama with persistent chat history, model switcher, and context-keyed memory.</p>
+            <div class="tags"><span class="tag">Node.js</span><span class="tag">SQLite</span><span class="tag">Ollama</span></div>
+          </div>
+        </article>
+        <article class="row">
+          <div><h3>CodePet</h3><span class="kind">Developer tool</span></div>
+          <div>
+            <p>GitHub activity-driven digital pet. Commit more code, keep your pet alive. Gamifies developer productivity.</p>
+            <div class="tags"><span class="tag">GitHub API</span><span class="tag">React Native</span></div>
+          </div>
+        </article>
       </div>
     </div>
+  </section>
 
-  </div>
-</section>
-
-<!-- SPEAKING -->
-<section id="speaking">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-num">03</span>
-      <h2>Speaking</h2>
-    </div>
-    <div class="talks-grid">
-      <div class="talk-card reveal">
-        <div class="talk-venue">ISC2 Silicon Valley Chapter · Aug 7, 2025</div>
-        <div class="talk-title">Non-Human Identity Management</div>
-        <p class="talk-desc">Presented on the growing challenge of securing machine identities — service accounts, API keys, bots, and AI agents — and what modern NHI management looks like in practice.</p>
-        <div class="talk-pills">
-          <span class="talk-pill">NHI</span>
-          <span class="talk-pill">Machine Identity</span>
-          <span class="talk-pill">IAM Strategy</span>
-        </div>
+  <section class="section alt" id="other">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Other work</span>
+        <h2>Beyond identity</h2>
       </div>
-      <div class="talk-card reveal">
-        <div class="talk-venue">RSA Conference 2026 · San Francisco</div>
-        <div class="talk-title">"My AI Will Call Your AI: Securing Agent-to-Agent Communication"</div>
-        <p class="talk-desc">Co-presented a deep-dive into securing AI agent protocols. Covered MCP vulnerabilities, OWASP Agentic Top 10, OWASP MCP Top 10, CVE analysis, and ACRF — with a live lab demo.</p>
-        <div class="talk-pills">
-          <span class="talk-pill">MCP Security</span>
-          <span class="talk-pill">OWASP</span>
-          <span class="talk-pill">ACRF</span>
-          <span class="talk-pill">Zero Trust</span>
-        </div>
+      <div class="work-grid">
+        <article class="panel">
+          <h3>Rakaworks</h3>
+          <p class="blurb">Small, private iPhone apps for everyday life. No accounts, no ads, no tracking. Your data stays on your phone.</p>
+          <ul class="apps">
+            <li><b>Road Trip Copilot</b><span>Live, time-aware road trip planner</span></li>
+            <li><b>SweepBay</b><span>Street cleaning reminders for the Bay Area</span></li>
+            <li><b>Panku</b><span>Split expenses with friends</span></li>
+            <li><b>MobShell</b><span>Pocket SSH terminal for your Mac</span></li>
+            <li><b>Grammar Tool</b><span>Private spelling and grammar keyboard</span></li>
+          </ul>
+          <a class="ext" href="https://rakaworks.com" target="_blank" rel="noopener">rakaworks.com <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="panel">
+          <a class="shot" href="https://rakalens.com" target="_blank" rel="noopener" aria-label="Open rakalens.com"><img src="rakalens.jpg" alt="Rakalens gallery showing photo albums by year, with stories and category filters" loading="lazy" width="1280" height="700"></a>
+          <h3>Rakalens</h3>
+          <p class="blurb">A photography portfolio with photos and drone video organized by month, event, and place, with a map and EXIF details.</p>
+          <a class="ext" href="https://rakalens.com" target="_blank" rel="noopener">rakalens.com <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="dot-pattern"></div>
-  <div class="container">
-    <h2 class="reveal">Let's connect.</h2>
-    <p class="contact-sub reveal">IAM strategy, agentic AI security, or just to say hello.</p>
-    <div class="contact-row reveal">
-      <a href="https://www.linkedin.com/in/ravikarthick/" class="btn btn-solid" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/Ravikarthick" class="btn btn-outline" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:ravikarthick@aol.com" class="btn btn-outline">Email</a>
+  <section class="section" id="speaking">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Speaking</span>
+        <h2>On stage</h2>
+      </div>
+      <div class="talks">
+        <article class="talk">
+          <span class="when">Aug 7, 2025 · ISC2 Silicon Valley</span>
+          <h3>Non-Human Identity Management</h3>
+          <p>Presented on the growing challenge of securing machine identities: service accounts, API keys, bots, and AI agents. Covered what modern NHI management looks like in practice.</p>
+          <div class="tags"><span class="tag">NHI</span><span class="tag">Machine identity</span><span class="tag">IAM strategy</span></div>
+        </article>
+        <article class="talk">
+          <span class="when">2026 · RSA Conference</span>
+          <h3>“My AI Will Call Your AI: Securing Agent-to-Agent Communication”</h3>
+          <p>Co-presented a deep-dive into securing AI agent protocols. Covered MCP vulnerabilities, the OWASP Agentic Top 10, the OWASP MCP Top 10, CVE analysis, and ACRF, with a live lab demo.</p>
+          <div class="tags"><span class="tag">MCP Security</span><span class="tag">OWASP</span><span class="tag">ACRF</span><span class="tag">Zero Trust</span></div>
+        </article>
+      </div>
+      <div class="community">
+        <span class="eyebrow">Community</span>
+        <span><b>Technology Chair</b>, ISACA Silicon Valley</span>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h2 style="margin-top:14px">Let's connect.</h2>
+      <p>IAM strategy, agentic AI security, or just to say hello.</p>
+      <div class="cta">
+        <a class="btn solid" href="https://www.linkedin.com/in/ravikarthick/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Ravikarthick" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="mailto:ravikarthick@aol.com">Email</a>
+      </div>
+      <div class="addr">ravikarthick@aol.com</div>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <p>© 2026 Ravi Karthick Sankar &nbsp;·&nbsp; ravikarthick.com</p>
+  <div class="wrap">© 2026 Ravi Karthick Sankar · ravikarthick.com</div>
 </footer>
 
 <script>
-  // Nav toggle
-  const toggle = document.getElementById('navToggle');
-  const links = document.getElementById('navLinks');
-  toggle.addEventListener('click', () => links.classList.toggle('open'));
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+  // photo falls back to the monogram if the image file is missing
+  document.querySelectorAll('img[data-fallback]').forEach(function (img) {
+    function drop() { img.remove(); }
+    img.addEventListener('error', drop);
+    if (img.complete && img.naturalWidth === 0) drop();
+  });
 
-  // Scroll progress + nav shadow
-  const bar = document.getElementById('progress-bar');
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    const scrolled = window.scrollY;
-    const total = document.body.scrollHeight - window.innerHeight;
-    bar.style.width = (scrolled / total * 100) + '%';
-    navbar.classList.toggle('scrolled', scrolled > 40);
-  }, { passive: true });
+  // scroll progress and active section
+  var bar = document.getElementById('progress');
+  function progress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    bar.style.transform = 'scaleX(' + p + ')';
+  }
+  window.addEventListener('scroll', progress, { passive: true });
+  window.addEventListener('resize', progress);
+  progress();
 
-  // Scroll reveal
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('in'), i * 80);
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  var links = document.querySelectorAll('.links a');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(function (s) { io.observe(s); });
+  }
+
+  // close the mobile menu after choosing a section
+  var menu = document.getElementById('menu');
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { menu.removeAttribute('open'); });
+  });
 </script>
 </body>
 </html>
