@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panku</title>
+<style>
+  :root { --bg: #F4F8F6; --card: #FFFFFF; --ink: #13261F; --muted: #5A6B64; --line: #D6E2DC; --accent: #1F6F5F; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0E1714; --card: #15221D; --ink: #E8F1ED; --muted: #9DB0A8; --line: #24362F; --accent: #4CC3A3; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink);
+         font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; padding: 24px 16px; }
+  .card { width: 100%; max-width: 460px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 32px 26px; }
+  h1 { font-size: 1.8rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .tag { color: var(--accent); font-weight: 600; margin: 0 0 18px; }
+  p { color: var(--muted); margin: 0 0 14px; }
+  ol { padding-left: 1.2em; color: var(--muted); }
+  li { margin-bottom: 8px; }
+  b { color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Panku</h1>
+  <p class="tag">Split expenses with friends.</p>
+  <p>Panku is in beta on iPhone. To join your friend:</p>
+  <ol>
+    <li>Ask the friend who invited you to send you the <b>TestFlight</b> invite, then install Panku.</li>
+    <li>Open Panku, go to Settings and <b>sign in with the same email</b> this invite was sent to.</li>
+    <li>You're connected automatically, and any group you share shows up on your phone.</li>
+  </ol>
+  <p>Signed in with a different email? Ask your friend to send you their connect link from Panku instead.</p>
+</main>
+</body>
+</html>

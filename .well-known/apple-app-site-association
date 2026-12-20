@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["5B34ASKJK4.com.ravikarthick.pangupodu"],
+        "components": [
+          { "/": "/panku/join/*" },
+          { "/": "/panku/connect/*" }
+        ]
+      }
+    ]
+  }
+}

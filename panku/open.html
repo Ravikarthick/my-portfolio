@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open in Panku</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg: #F4F8F6; --card: #FFFFFF; --ink: #13261F; --muted: #5A6B64; --line: #D6E2DC; --accent: #1F6F5F; --accent-ink: #FFFFFF; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0E1714; --card: #15221D; --ink: #E8F1ED; --muted: #9DB0A8; --line: #24362F; --accent: #4CC3A3; --accent-ink: #0E1714; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink);
+         font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; padding: 24px 16px; }
+  .card { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 32px 26px; text-align: center; }
+  h1 { font-size: 1.6rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+  p { margin: 0 0 14px; color: var(--muted); }
+  .btn { display: block; width: 100%; padding: 15px 18px; border-radius: 14px; background: var(--accent); color: var(--accent-ink);
+         font-weight: 600; text-decoration: none; margin: 22px 0 10px; }
+  .code { font: 700 2rem/1 ui-monospace, Menlo, monospace; letter-spacing: 0.08em; padding: 14px; border: 1px dashed var(--line); border-radius: 12px; margin: 6px 0 16px; user-select: all; }
+  ol { text-align: left; color: var(--muted); padding-left: 1.2em; margin: 18px 0 0; }
+  li { margin-bottom: 6px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1 id="title">Open in Panku</h1>
+  <p id="lead">Tap below to open this in the Panku app.</p>
+  <div id="codeBox" hidden>
+    <p>Or enter this code in Panku under Join a group:</p>
+    <div class="code" id="code"></div>
+  </div>
+  <a class="btn" id="open" href="#">Open in Panku</a>
+  <ol>
+    <li>Install Panku on your iPhone (it's in beta, so ask the friend who invited you for the TestFlight invite).</li>
+    <li>Sign in with your email.</li>
+    <li>Come back to this page and tap Open in Panku.</li>
+  </ol>
+</main>
+<script>
+  (function () {
+    var parts = location.pathname.split('/').filter(Boolean); // ["panku", "connect"|"join", token]
+    var kind = parts[1], token = parts[2] || '';
+    var open = document.getElementById('open');
+    if ((kind === 'connect' || kind === 'join') && /^[A-Za-z0-9_-]+$/.test(token)) {
+      open.href = 'panku://' + kind + '/' + token;
+      if (kind === 'join') {
+        document.getElementById('title').textContent = 'Join a group on Panku';
+        var pretty = token.length === 8 ? token.slice(0, 4) + '-' + token.slice(4) : token;
+        document.getElementById('code').textContent = pretty.toUpperCase();
+        document.getElementById('codeBox').hidden = false;
+      } else {
+        document.getElementById('title').textContent = 'Connect on Panku';
+        document.getElementById('lead').textContent = 'A friend wants to split expenses with you. Tap below to connect.';
+      }
+    } else {
+      open.href = '/panku/';
+      open.textContent = 'About Panku';
+    }
+  })();
+</script>
+</body>
+</html>
